@@ -1,0 +1,58 @@
+<template>
+  <div class="bg-linear-to-br from-pink-50 to-purple-50 rounded-xl p-6 border-2 border-pink-200">
+    <div class="space-y-4">
+      <!-- Score with Bonus -->
+      <div class="text-center">
+        <div class="text-sm text-gray-600 uppercase tracking-wide mb-1">Toplam Puan</div>
+        <div class="text-5xl font-bold bg-linear-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
+          {{ stats.score }}
+        </div>
+      </div>
+
+      <!-- Hint Bonus Display -->
+      <div v-if="hintBonus && hintBonus > 0 && showBonus" class="text-center animate-bounce">
+        <div class="inline-flex items-center gap-2 bg-green-100 text-green-800 px-4 py-2 rounded-full font-bold border-2 border-green-300">
+          <span class="text-xl">🎯</span>
+          <span>+{{ hintBonus }} Az İpucu Bonusu!</span>
+        </div>
+      </div>
+
+      <!-- Mini Stats Grid -->
+      <div class="grid grid-cols-3 gap-3">
+        <div class="text-center p-3 bg-white rounded-lg shadow-sm">
+          <div class="text-xl font-bold text-green-600">{{ stats.correct }}</div>
+          <div class="text-xs text-gray-600">Doğru</div>
+        </div>
+        
+        <div class="text-center p-3 bg-white rounded-lg shadow-sm">
+          <div class="text-xl font-bold text-red-600">{{ stats.wrong }}</div>
+          <div class="text-xs text-gray-600">Yanlış</div>
+        </div>
+        
+        <div class="text-center p-3 bg-white rounded-lg shadow-sm">
+          <div class="text-xl font-bold text-blue-600">{{ accuracy }}%</div>
+          <div class="text-xs text-gray-600">Başarı</div>
+        </div>
+      </div>
+
+      <!-- Streak -->
+      <div v-if="stats.streak > 2" class="text-center p-3 bg-linear-to-r from-orange-100 to-yellow-100 rounded-lg border-2 border-orange-300">
+        <div class="flex items-center justify-center gap-2">
+          <span class="text-2xl">🔥</span>
+          <span class="font-bold text-orange-600">{{ stats.streak }} Seri!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import type { GameStats } from '~/types/game'
+
+defineProps<{
+  stats: GameStats
+  accuracy?: number
+  hintBonus?: number
+  showBonus?: boolean
+}>()
+</script>
